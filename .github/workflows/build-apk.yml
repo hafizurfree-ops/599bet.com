@@ -15,28 +15,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - name: Setup Java 17 (Temurin)
+      - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+          java-version: '21'
 
       - name: Install web dependencies
         run: npm install --legacy-peer-deps
 
       - name: Build web app (dist/)
-        run: npm run build
+        run: |
+          npm run build
+          ls -la dist
 
-      - name: Install Capacitor CLI & Android platform
-        run: npm install --no-save --legacy-peer-deps @capacitor/core@^6.1.2 @capacitor/cli@^6.1.2 @capacitor/android@^6.1.2
+      - name: Install Capacitor 7 (Android)
+        run: npm install --legacy-peer-deps @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0
 
       - name: Generate Android project & sync web assets
         run: |
@@ -44,12 +43,17 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "Using Android SDK: $SDK_ROOT"
+          if [ -n "$SDK_ROOT" ] && [ -d "$SDK_ROOT" ]; then
+            echo "sdk.dir=$SDK_ROOT" > android/local.properties
+          fi
 
       - name: Build Debug APK
+        working-directory: android
         run: |
-          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload 599bet APK Artifact
         uses: actions/upload-artifact@v4
