@@ -483,11 +483,14 @@ export default function App() {
             user={user}
             onOpenAuth={openAuth}
             onOpenWallet={(t) => openWallet(t)}
-            onOpenFavorites={() => {
+            onOpenAgent={() => setActiveTab('agent')}
+            onOpenGames={() => {
               setActiveTab('home');
-              setActiveCategory('favorites');
+              setActiveCategory('hot');
             }}
             onOpenSupport={() => setSupportOpen(true)}
+            onUpdateUser={handleUpdateUser}
+            onToast={showToast}
             onLogout={handleLogout}
           />
         )}
@@ -610,8 +613,9 @@ export default function App() {
         />
       )}
 
-      {user && (
+      {user && playingGame && (
         <GamePlayModal
+          key={playingGame.id}
           game={playingGame}
           user={user}
           onClose={() => setPlayingGame(null)}

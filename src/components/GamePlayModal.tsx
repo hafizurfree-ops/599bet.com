@@ -150,7 +150,7 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
 
   // Slots 5x3 state
   const [slotGrid, setSlotGrid] = useState<SlotSymbol[]>(() =>
-    buildRandomGrid(getThemeSymbols('super-ace'))
+    buildRandomGrid(getThemeSymbols(game?.id ?? 'super-ace'))
   );
   const [winningCells, setWinningCells] = useState<number[]>([]);
   const [comboIndex, setComboIndex] = useState<number>(0);
@@ -158,15 +158,42 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
   const [turbo, setTurbo] = useState<boolean>(false);
   const [autoLeft, setAutoLeft] = useState<number>(0);
   const autoTimerRef = useRef<number | null>(null);
+  const spinTimeoutRef = useRef<number | null>(null);
+  const spinFnRef = useRef<(() => void) | null>(null);
 
   // Cards (Hi-Lo / Baccarat) state
   const [baseCard, setBaseCard] = useState<{ val: number; suit: string }>({ val: 7, suit: '♠' });
   const [drawnCard, setDrawnCard] = useState<{ val: number; suit: string } | null>(null);
   const [cardStreak, setCardStreak] = useState<number>(0);
+  const cardTimeoutRef = useRef<number | null>(null);
 
   // Wheel state
   const [wheelAngle, setWheelAngle] = useState<number>(0);
   const [wheelSpinning, setWheelSpinning] = useState<boolean>(false);
+  const wheelTimeoutRef = useRef<number | null>(null);
+
+  const clearAllTimers = () => {
+    if (timerRef.current) {
+      window.clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    if (autoTimerRef.current) {
+      window.clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+    if (spinTimeoutRef.current) {
+      window.clearTimeout(spinTimeoutRef.current);
+      spinTimeoutRef.current = null;
+    }
+    if (cardTimeoutRef.current) {
+      window.clearTimeout(cardTimeoutRef.current);
+      cardTimeoutRef.current = null;
+    }
+    if (wheelTimeoutRef.current) {
+      window.clearTimeout(wheelTimeoutRef.current);
+      wheelTimeoutRef.current = null;
+    }
+  };
 
   useEffect(() => {
     if (game) {
@@ -181,14 +208,31 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
       setCardStreak(0);
       setComboIndex(0);
       setWinningCells([]);
+      setSpinning(false);
+      setWheelSpinning(false);
       setAutoLeft(0);
       setSlotGrid(buildRandomGrid(getThemeSymbols(game.id)));
     }
     return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
-      if (autoTimerRef.current) window.clearTimeout(autoTimerRef.current);
+      clearAllTimers();
     };
   }, [game]);
+
+  // Keep auto-spin hook unconditionally above the early return
+  useEffect(() => {
+    if (autoLeft > 0 && !spinning && game?.mode === 'slots') {
+      autoTimerRef.current = window.setTimeout(() => {
+        setAutoLeft((n) => Math.max(0, n - 1));
+        spinFnRef.current?.();
+      }, turbo ? 360 : 750);
+    }
+    return () => {
+      if (autoTimerRef.current) {
+        window.clearTimeout(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
+    };
+  }, [autoLeft, spinning, turbo, game?.mode]);
 
   if (!game) return null;
 
@@ -385,7 +429,9 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
     playSpinSound(soundOn);
 
     const delay = turbo ? 220 : 480;
-    window.setTimeout(() => {
+    if (spinTimeoutRef.current) window.clearTimeout(spinTimeoutRef.current);
+    spinTimeoutRef.current = window.setTimeout(() => {
+      spinTimeoutRef.current = null;
       const nextGrid = buildRandomGrid(symbols);
       // Evaluate 3 horizontal rows + diagonals + wild substitution
       const lines = [
@@ -476,17 +522,7 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
     }, delay);
   };
 
-  useEffect(() => {
-    if (autoLeft > 0 && !spinning && game?.mode === 'slots') {
-      autoTimerRef.current = window.setTimeout(() => {
-        setAutoLeft((n) => n - 1);
-        executeSingleSpin();
-      }, turbo ? 360 : 750);
-    }
-    return () => {
-      if (autoTimerRef.current) window.clearTimeout(autoTimerRef.current);
-    };
-  }, [autoLeft, spinning]);
+  spinFnRef.current = () => executeSingleSpin();
 
   const handleSlotSpinClick = () => {
     if (spinning) return;
@@ -538,7 +574,9 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
         createdAt: new Date().toISOString(),
       });
     }
-    window.setTimeout(() => {
+    if (cardTimeoutRef.current) window.clearTimeout(cardTimeoutRef.current);
+    cardTimeoutRef.current = window.setTimeout(() => {
+      cardTimeoutRef.current = null;
       setBaseCard({ val: nextVal, suit: nextSuit });
       setDrawnCard(null);
     }, 850);
@@ -559,7 +597,9 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
     const target = wheelAngle + 1440 + (360 - segIdx * segAngle - segAngle / 2);
     setWheelAngle(target);
 
-    window.setTimeout(() => {
+    if (wheelTimeoutRef.current) window.clearTimeout(wheelTimeoutRef.current);
+    wheelTimeoutRef.current = window.setTimeout(() => {
+      wheelTimeoutRef.current = null;
       setWheelSpinning(false);
       const seg = WHEEL_SEGMENTS[segIdx];
       const win = roundMoney(betAmount * seg.mult);
@@ -643,8 +683,7 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
             <button
               type="button"
               onClick={() => {
-                if (timerRef.current) window.clearInterval(timerRef.current);
-                if (autoTimerRef.current) window.clearTimeout(autoTimerRef.current);
+                clearAllTimers();
                 setAutoLeft(0);
                 onClose();
               }}
