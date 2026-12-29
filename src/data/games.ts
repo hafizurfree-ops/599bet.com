@@ -1,0 +1,290 @@
+import { CategoryId, GameItem, PaymentMethod } from '../types';
+
+export const BRAND_NAME = '599bet';
+export const BRAND_DOMAIN = '.com';
+
+export const PAYMENT_CHANNELS: Record<
+  PaymentMethod,
+  {
+    id: PaymentMethod;
+    nameBn: string;
+    nameEn: string;
+    agentNumber: string;
+    accountType: string;
+    minDeposit: number;
+    maxDeposit: number;
+    minWithdraw: number;
+    maxWithdraw: number;
+    color: string;
+    bgSoft: string;
+    instructionBn: string;
+  }
+> = {
+  bkash: {
+    id: 'bkash',
+    nameBn: 'বিকাশ',
+    nameEn: 'bKash',
+    agentNumber: '01712-345678',
+    accountType: 'পার্সোনাল (Send Money)',
+    minDeposit: 200,
+    maxDeposit: 25000,
+    minWithdraw: 200,
+    maxWithdraw: 25000,
+    color: '#E2136E',
+    bgSoft: 'rgba(226, 19, 110, 0.14)',
+    instructionBn: 'উপরের বিকাশ নম্বরে Send Money করুন এবং ট্রানজেকশন আইডি (TrxID) নিচে বসান। এটি একটি ডেমো সিস্টেম — কোনো আসল টাকা কাটা হবে না।',
+  },
+  nagad: {
+    id: 'nagad',
+    nameBn: 'নগদ',
+    nameEn: 'Nagad',
+    agentNumber: '01819-876543',
+    accountType: 'পার্সোনাল (Send Money)',
+    minDeposit: 200,
+    maxDeposit: 25000,
+    minWithdraw: 200,
+    maxWithdraw: 25000,
+    color: '#F6821F',
+    bgSoft: 'rgba(246, 130, 31, 0.14)',
+    instructionBn: 'উপরের নগদ নম্বরে Send Money করুন এবং ট্রানজেকশন আইডি (TrxID) নিচে বসান। এটি একটি ডেমো সিস্টেম — কোনো আসল টাকা কাটা হবে না।',
+  },
+};
+
+export const DEPOSIT_PRESETS = [200, 500, 1000, 2000, 5000, 10000, 25000];
+
+export const FIRST_DEPOSIT_MAX_BONUS = 10000;
+export const TURNOVER_MULTIPLIER = 3; // Light demo turnover requirement so users can enjoy withdrawing
+
+export const CATEGORIES: { id: CategoryId; labelEn: string; labelBn: string }[] = [
+  { id: 'hot', labelEn: 'Hot Games', labelBn: 'হট গেমস' },
+  { id: 'slots', labelEn: 'Slots', labelBn: 'স্লটস' },
+  { id: 'live', labelEn: 'Live', labelBn: 'লাইভ' },
+  { id: 'fish', labelEn: 'Fish', labelBn: 'ফিশ' },
+  { id: 'poker', labelEn: 'Poker', labelBn: 'পোকার' },
+  { id: 'sports', labelEn: 'Sports', labelBn: 'স্পোর্টস' },
+  { id: 'favorites', labelEn: 'Favorites', labelBn: 'পছন্দের' },
+];
+
+export const GAMES: GameItem[] = [
+  {
+    id: 'aviator',
+    title: 'Aviator',
+    provider: 'SPRIBE',
+    category: 'slots',
+    isHot: true,
+    mode: 'aviator',
+    minBet: 10,
+    maxMultiplier: '100x',
+    accentFrom: '#b91c1c',
+    accentTo: '#1c1917',
+  },
+  {
+    id: 'super-ace',
+    title: 'Super Ace',
+    provider: 'JILI',
+    category: 'slots',
+    isHot: true,
+    mode: 'slots',
+    minBet: 10,
+    maxMultiplier: '1500x',
+    accentFrom: '#16a34a',
+    accentTo: '#facc15',
+  },
+  {
+    id: 'sugar-teddy',
+    title: 'Sugar Teddy x1000',
+    provider: 'PP',
+    category: 'slots',
+    isHot: true,
+    mode: 'slots',
+    minBet: 10,
+    maxMultiplier: '1000x',
+    accentFrom: '#0ea5e9',
+    accentTo: '#ec4899',
+  },
+  {
+    id: 'wild-bounty',
+    title: 'Wild Bounty Showdown',
+    provider: 'PG',
+    category: 'slots',
+    isHot: true,
+    mode: 'slots',
+    minBet: 20,
+    maxMultiplier: '5000x',
+    accentFrom: '#b45309',
+    accentTo: '#451a03',
+  },
+  {
+    id: 'super-ace-deluxe',
+    title: 'Super Ace Deluxe',
+    provider: 'JILI',
+    category: 'slots',
+    isHot: true,
+    mode: 'slots',
+    minBet: 20,
+    maxMultiplier: '2000x',
+    accentFrom: '#15803d',
+    accentTo: '#dc2626',
+  },
+  {
+    id: 'super-elements',
+    title: 'Super Elements',
+    provider: 'FC',
+    category: 'slots',
+    isHot: true,
+    mode: 'slots',
+    minBet: 10,
+    maxMultiplier: '2000x',
+    accentFrom: '#ea580c',
+    accentTo: '#facc15',
+  },
+  {
+    id: 'fortune-gems',
+    title: 'Fortune Gems 3',
+    provider: 'JILI',
+    category: 'slots',
+    mode: 'slots',
+    minBet: 10,
+    maxMultiplier: '500x',
+    accentFrom: '#7e22ce',
+    accentTo: '#f59e0b',
+  },
+  {
+    id: 'boxing-king',
+    title: 'Boxing King',
+    provider: 'JILI',
+    category: 'slots',
+    mode: 'slots',
+    minBet: 20,
+    maxMultiplier: '2000x',
+    accentFrom: '#991b1b',
+    accentTo: '#f59e0b',
+  },
+  {
+    id: 'crazy-wheel',
+    title: 'Crazy Time',
+    provider: 'EVO',
+    category: 'live',
+    isHot: false,
+    mode: 'wheel',
+    minBet: 20,
+    maxMultiplier: '20x',
+    accentFrom: '#0d9488',
+    accentTo: '#1e1b4b',
+  },
+  {
+    id: 'live-baccarat',
+    title: 'Royal Baccarat',
+    provider: 'EVO',
+    category: 'live',
+    mode: 'cards',
+    minBet: 50,
+    maxMultiplier: '8x',
+    accentFrom: '#7f1d1d',
+    accentTo: '#18181b',
+  },
+  {
+    id: 'lightning-roulette',
+    title: 'Lightning Wheel',
+    provider: 'EVO',
+    category: 'live',
+    mode: 'wheel',
+    minBet: 20,
+    maxMultiplier: '15x',
+    accentFrom: '#ca8a04',
+    accentTo: '#111827',
+  },
+  {
+    id: 'ocean-king',
+    title: 'Mega Fishing',
+    provider: 'JILI',
+    category: 'fish',
+    mode: 'wheel',
+    minBet: 10,
+    maxMultiplier: '20x',
+    accentFrom: '#0284c7',
+    accentTo: '#0f172a',
+  },
+  {
+    id: 'jackpot-fishing',
+    title: 'Jackpot Fishing',
+    provider: 'JILI',
+    category: 'fish',
+    mode: 'aviator',
+    minBet: 10,
+    maxMultiplier: '100x',
+    accentFrom: '#0369a1',
+    accentTo: '#164e63',
+  },
+  {
+    id: 'teen-patti',
+    title: 'Teen Patti Gold',
+    provider: 'KING',
+    category: 'poker',
+    mode: 'cards',
+    minBet: 20,
+    maxMultiplier: '8x',
+    accentFrom: '#6d28d9',
+    accentTo: '#1e1b4b',
+  },
+  {
+    id: 'texas-holdem',
+    title: 'Lucky Poker Hi-Lo',
+    provider: 'KING',
+    category: 'poker',
+    mode: 'cards',
+    minBet: 20,
+    maxMultiplier: '8x',
+    accentFrom: '#4c1d95',
+    accentTo: '#0f172a',
+  },
+  {
+    id: 'football-crash',
+    title: 'Goal Striker',
+    provider: 'SB',
+    category: 'sports',
+    mode: 'wheel',
+    minBet: 20,
+    maxMultiplier: '10x',
+    accentFrom: '#166534',
+    accentTo: '#052e16',
+  },
+  {
+    id: 'cricket-x',
+    title: 'Cricket X',
+    provider: 'SMART',
+    category: 'sports',
+    mode: 'aviator',
+    minBet: 10,
+    maxMultiplier: '100x',
+    accentFrom: '#15803d',
+    accentTo: '#0c4a6e',
+  },
+];
+
+export const MARQUEE_ITEMS = [
+  '৳300 টাকা আয় করুন বন্ধুদের আমন্ত্রণ জানিয়ে',
+  'প্রথম জমার উপরে ১০০% বোনাস (সর্বোচ্চ ৳১০,০০০)',
+  'নগদ ও বিকাশে তাৎক্ষণিক ডিপোজিট ও উত্তোলন',
+  'প্রতিটি জমায়েতে ০.৫% ও প্রতিটি বাজিতে ১% রিবেট কমিশন',
+  '২৪/৭ লাইভ সাপোর্ট ও দৈনিক লগইন রিওয়ার্ড',
+];
+
+export const FAQS = [
+  {
+    q: 'প্রথম জমার উপরে ১০০% বোনাস কীভাবে পাব?',
+    a: 'রেজিস্টার করার পর ডিপোজিট পেজে গিয়ে বিকাশ বা নগদ সিলেক্ট করুন এবং "১০০% প্রথম জমা বোনাস" অপশনটি চালু রাখুন। জমা নিশ্চিত হলেই সমপরিমাণ বোনাস (সর্বোচ্চ ৳১০,০০০) আপনার অ্যাকাউন্টে যোগ হবে।',
+  },
+  {
+    q: 'বিকাশ ও নগদে সর্বনিম্ন ডিপোজিট ও উত্তোলন কত?',
+    a: 'বিকাশ ও নগদ উভয় মাধ্যমেই সর্বনিম্ন ডিপোজিট ৳২০০ এবং সর্বনিম্ন উত্তোলন ৳২০০। সর্বোচ্চ এককালীন লেনদেন ৳২৫,০০০।',
+  },
+  {
+    q: 'বোনাস ব্যালেন্স উত্তোলনের নিয়ম কী?',
+    a: 'বোনাস নেওয়ার পর সহজ ৩x টার্নওভার (গেমে বাজি ধরলেই টার্নওভার কমে) সম্পন্ন হলে সম্পূর্ণ ব্যালেন্স উত্তোলনযোগ্য হয়ে যাবে।',
+  },
+  {
+    q: 'এটি কি আসল টাকার ক্যাসিনো?',
+    a: 'না, এই অ্যাপটি সম্পূর্ণ ডেমো/ভার্চুয়াল বিনোদনের জন্য তৈরি। আপনার অ্যাকাউন্ট, ব্যালেন্স, বিকাশ/নগদ ডিপোজিট ও উত্তোলন আপনার ব্রাউজারে লোকাল স্টোরেজে সংরক্ষিত থাকে।',
+  },
+];

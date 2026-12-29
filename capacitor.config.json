@@ -1,0 +1,13 @@
+{
+  "appId": "com.bet599.app",
+  "appName": "599bet",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

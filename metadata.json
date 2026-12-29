@@ -1,0 +1,6 @@
+{
+  "name": "299bet",
+  "description": "বাংলাদেশের জন্য নির্মিত প্রিমিয়াম অনলাইন ক্যাসিনো বিনোদন অ্যাপ — ১০০% প্রথম জমা বোনাস, বিকাশ ও নগদ ডেমো ডিপোজিট ও উত্তোলনসহ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
