@@ -2,11 +2,11 @@ import React from 'react';
 import { CategoryId, GameItem } from '../types';
 
 export const BrandLogo: React.FC<{ compact?: boolean }> = ({ compact }) => (
-  <div className="flex items-center gap-1.5 select-none shrink-0">
+  <div className="flex items-center gap-1 sm:gap-1.5 select-none shrink-0">
     {/* Crowned Lion Emblem */}
     <svg
       viewBox="0 0 48 48"
-      className={compact ? 'w-7 h-7' : 'w-9 h-9 sm:w-10 sm:h-10'}
+      className={compact ? 'w-6 h-6 sm:w-7 sm:h-7' : 'w-7 h-7 sm:w-9 sm:h-9'}
       fill="none"
       aria-hidden="true"
     >
@@ -42,10 +42,10 @@ export const BrandLogo: React.FC<{ compact?: boolean }> = ({ compact }) => (
       <path d="M21 31.5 Q24 34 27 31.5" stroke="#1f1400" strokeWidth="1.3" strokeLinecap="round" fill="none" />
       <path d="M16 25l-4-1M16 28l-5 1M32 25l4-1M32 28l5 1" stroke="#b87e00" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
-    <span className={`font-display font-extrabold tracking-tight leading-none ${compact ? 'text-xl' : 'text-[26px] sm:text-[30px]'}`}>
+    <span className={`font-display font-extrabold tracking-tight leading-none ${compact ? 'text-lg sm:text-xl' : 'text-[20px] sm:text-[26px]'}`}>
       <span className="text-[#ffe600] drop-shadow-[0_1px_8px_rgba(255,212,0,0.45)]">599</span>
       <span className="text-white">bet</span>
-      <span className={`text-white font-bold ${compact ? 'text-sm' : 'text-[19px] sm:text-[22px]'}`}>.com</span>
+      <span className={`text-white font-bold ${compact ? 'text-xs sm:text-sm' : 'text-[14px] sm:text-[19px]'}`}>.com</span>
     </span>
   </div>
 );
@@ -290,8 +290,8 @@ export const GameArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
               <path d="M31 -6 L38 -8" stroke="#fda4af" strokeWidth="2.5" strokeLinecap="round" />
             </g>
           </svg>
-          <div className="absolute inset-x-0 bottom-3 flex flex-col items-center">
-            <span className="font-condensed italic font-extrabold text-[29px] leading-none tracking-tight text-[#ff1e42] drop-shadow-[0_2px_10px_rgba(255,30,66,0.9)]">
+          <div className="absolute inset-x-0 bottom-2 flex flex-col items-center">
+            <span className="font-condensed italic font-extrabold text-[20px] sm:text-[26px] leading-none tracking-tight text-[#ff1e42] drop-shadow-[0_2px_10px_rgba(255,30,66,0.9)] whitespace-nowrap">
               Aviator
             </span>
           </div>
@@ -326,12 +326,12 @@ export const GameArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
             <ellipse cx="52" cy="134" rx="13" ry="6" fill="#fde047" stroke="#854d0e" strokeWidth="1.5" />
             <ellipse cx="122" cy="130" rx="14" ry="6" fill="#facc15" stroke="#854d0e" strokeWidth="1.5" />
           </svg>
-          <div className="absolute inset-x-0 bottom-4 flex flex-col items-center">
-            <span className="font-condensed font-extrabold text-[22px] leading-none text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-wide">
+          <div className="absolute inset-x-0 bottom-4 sm:bottom-4 flex flex-col items-center px-1">
+            <span className="font-condensed font-extrabold text-[15px] sm:text-[20px] leading-none text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-wide whitespace-nowrap">
               Super <span className="text-[#fde047]">Ace</span>
             </span>
           </div>
-          <span className="absolute bottom-1 right-1 bg-[#dc2626] text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm tracking-wider">
+          <span className="absolute bottom-1 right-1 bg-[#dc2626] text-white text-[8px] font-extrabold px-1 py-0.5 rounded-sm tracking-wider leading-none">
             JILI
           </span>
         </div>
@@ -362,11 +362,11 @@ export const GameArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
             <path d="M72 80 Q80 86 88 80" stroke="#0c4a6e" strokeWidth="2.5" strokeLinecap="round" fill="none" />
             <ellipse cx="62" cy="44" rx="10" ry="4" transform="rotate(-24 62 44)" fill="rgba(255,255,255,0.5)" />
           </svg>
-          <div className="absolute inset-x-0 bottom-2 flex flex-col items-center leading-none">
-            <span className="font-display font-extrabold text-[15px] text-[#4ade80] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] tracking-tight">
+          <div className="absolute inset-x-0 bottom-1.5 flex flex-col items-center leading-none px-1">
+            <span className="font-display font-extrabold text-[11px] sm:text-[14px] text-[#4ade80] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] tracking-tight whitespace-nowrap">
               Suga<span className="text-[#fde047]">R</span> <span className="text-[#f472b6]">Teddy</span>
             </span>
-            <span className="font-condensed font-extrabold text-[18px] text-[#fde047] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] -mt-0.5">
+            <span className="font-condensed font-extrabold text-[13px] sm:text-[17px] text-[#fde047] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               ×1000
             </span>
           </div>
@@ -388,11 +388,11 @@ export const GameArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
             {/* Crossed golden pistols / star */}
             <path d="M80 76 L88 94 L108 94 L92 106 L98 124 L80 112 L62 124 L68 106 L52 94 L72 94 Z" fill="#f59e0b" stroke="#fef08a" strokeWidth="2" />
           </svg>
-          <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-center leading-tight">
-            <span className="font-condensed font-extrabold text-[15px] text-[#fef08a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-wider">
+          <div className="absolute inset-x-0 bottom-1.5 flex flex-col items-center leading-tight px-1">
+            <span className="font-condensed font-extrabold text-[11px] sm:text-[14px] text-[#fef08a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-wide whitespace-nowrap">
               WILD BOUNTY
             </span>
-            <span className="font-condensed font-extrabold text-[14px] text-[#fb923c] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-widest -mt-1">
+            <span className="font-condensed font-extrabold text-[10px] sm:text-[13px] text-[#fb923c] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-wider -mt-0.5 whitespace-nowrap">
               SHOWDOWN
             </span>
           </div>
@@ -412,11 +412,11 @@ export const GameArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
             <path d="M80 48 L92 66 L80 82 L68 66 Z" fill="#fef08a" stroke="#991b1b" strokeWidth="2" />
             <rect x="30" y="90" width="100" height="12" rx="4" fill="#facc15" stroke="#713f12" strokeWidth="2" />
           </svg>
-          <div className="absolute inset-x-0 bottom-2 flex flex-col items-center leading-none">
-            <span className="font-condensed font-extrabold text-[21px] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+          <div className="absolute inset-x-0 bottom-1.5 flex flex-col items-center leading-none px-1">
+            <span className="font-condensed font-extrabold text-[14px] sm:text-[19px] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] whitespace-nowrap">
               Super <span className="text-[#fde047]">Ace</span>
             </span>
-            <span className="font-display font-extrabold text-[10px] tracking-[0.22em] bg-[#b91c1c] text-[#fef08a] px-2 py-0.5 rounded-sm mt-0.5 border border-[#fde047]/60">
+            <span className="font-display font-extrabold text-[8px] sm:text-[9px] tracking-[0.18em] bg-[#b91c1c] text-[#fef08a] px-1.5 py-0.5 rounded-sm mt-0.5 border border-[#fde047]/60 leading-none">
               DELUXE
             </span>
           </div>
@@ -439,11 +439,11 @@ export const GameArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
             <path d="M68 74 L76 76 M92 74 L84 76" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
             <path d="M72 86 Q80 92 88 86" stroke="#9a3412" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           </svg>
-          <span className="absolute top-1.5 right-1.5 font-condensed font-extrabold text-[12px] text-[#fef08a] drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
+          <span className="absolute top-1 left-1.5 font-condensed font-extrabold text-[10px] text-[#fef08a] drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
             2000×
           </span>
-          <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-center">
-            <span className="font-condensed font-extrabold text-[18px] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-wide">
+          <div className="absolute inset-x-0 bottom-1.5 flex flex-col items-center px-1">
+            <span className="font-condensed font-extrabold text-[12px] sm:text-[16px] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] tracking-tight whitespace-nowrap">
               Super <span className="text-[#fde047]">Elements</span>
             </span>
           </div>

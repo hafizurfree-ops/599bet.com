@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, Gift, Lock, Phone, UserPlus, X } from 'lucide-react';
 import { BrandLogo } from './GameArtwork';
 import { UserAccount } from '../types';
+import { SIGNUP_BONUS_AMOUNT } from '../data/games';
 import {
+  addTransaction,
+  generateTrxId,
   generateUid,
   getUsers,
   saveUsers,
@@ -97,7 +100,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       displayName: displayName.trim() || cleanId,
       password,
       mainBalance: 0,
-      bonusBalance: 0,
+      bonusBalance: SIGNUP_BONUS_AMOUNT,
       turnoverRequired: 0,
       turnoverCompleted: 0,
       firstDepositClaimed: false,
@@ -128,6 +131,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
 
     saveUsers([newUser, ...users]);
+    addTransaction({
+      id: `tx_${Date.now()}`,
+      userId: newUser.id,
+      type: 'bonus',
+      amount: SIGNUP_BONUS_AMOUNT,
+      trxId: generateTrxId('SG'),
+      status: 'completed',
+      note: 'সাইন-আপ ভার্চুয়াল ডেমো বোনাস',
+      createdAt: new Date().toISOString(),
+    });
     setActiveUserId(newUser.id);
     onAuthSuccess(newUser, true);
   };
@@ -156,7 +169,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </button>
           </div>
 
-          {/* 100% Bonus Notice for Register */}
+          {/* ৳199 Virtual Sign-Up Bonus Notice */}
           {mode === 'register' && (
             <div className="mb-4 flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ffd400]/18 to-amber-600/10 border border-[#ffd400]/45 px-3 py-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#ffd400] text-[#141100] flex items-center justify-center shrink-0">
@@ -164,10 +177,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#ffe600] leading-tight">
-                  প্রথম জমার উপরে ১০০% বোনাস!
+                  সাইন আপ করলেই ফ্রি ৳{SIGNUP_BONUS_AMOUNT} ডেমো বোনাস!
                 </p>
                 <p className="text-[11px] text-zinc-300 leading-tight mt-0.5">
-                  নগদ ও বিকাশে জমা দিন — সর্বোচ্চ ৳১০,০০০ বোনাস পান।
+                  খেলার জন্য ভার্চুয়াল ব্যালেন্স · কোনো আসল টাকা লাগবে না।
                 </p>
               </div>
             </div>

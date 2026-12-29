@@ -94,9 +94,8 @@ export default function App() {
       if (isNew) {
         showToast(
           'success',
-          'স্বাগতম! আপনার অ্যাকাউন্ট তৈরি হয়েছে। প্রথম জমার উপরে ১০০% বোনাস পেতে ডিপোজিট করুন!'
+          'অভিনন্দন! সাইন আপ করার সাথে সাথে ফ্রি ৳১৯৯ ভার্চুয়াল বোনাস যোগ হয়েছে। এখনই যেকোনো গেম খেলুন!'
         );
-        setWalletModal({ open: true, tab: 'deposit', preselectBonus: true });
       } else {
         showToast('success', `স্বাগতম ফিরে আসার জন্য, ${authedUser.displayName}!`);
       }
@@ -182,57 +181,57 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0b0d0e] text-white flex flex-col pb-24">
-      {/* Sticky Top Header (599bet.com + Login / Register) */}
-      <header className="sticky top-0 z-30 bg-[#0d1012]/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      {/* Sticky Top Header (compact + safe-area aware for Android APK) */}
+      <header className="sticky top-0 z-30 bg-[#0d1012]/95 backdrop-blur-md border-b border-white/10 safe-area-top">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => {
               setActiveTab('home');
               setActiveCategory('hot');
             }}
-            className="cursor-pointer focus:outline-none"
+            className="cursor-pointer focus:outline-none shrink-0"
             aria-label="599bet হোম"
           >
             <BrandLogo />
           </button>
 
           {!user ? (
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => openAuth('login')}
-                className="btn-silver-gloss h-9 sm:h-10 px-4 sm:px-6 rounded-lg text-[13px] sm:text-sm font-bold text-white whitespace-nowrap shrink-0 cursor-pointer transition-transform"
+                className="btn-silver-gloss h-8 sm:h-9 px-3 sm:px-5 rounded-lg text-xs sm:text-sm font-bold text-white whitespace-nowrap shrink-0 cursor-pointer transition-transform"
               >
                 Login
               </button>
               <button
                 type="button"
                 onClick={() => openAuth('register')}
-                className="btn-gold-gloss h-9 sm:h-10 px-4 sm:px-6 rounded-lg text-[13px] sm:text-sm font-extrabold text-[#141100] whitespace-nowrap shrink-0 cursor-pointer transition-transform"
+                className="btn-gold-gloss h-8 sm:h-9 px-3 sm:px-5 rounded-lg text-xs sm:text-sm font-extrabold text-[#141100] whitespace-nowrap shrink-0 cursor-pointer transition-transform"
               >
                 Register
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => openWallet('deposit')}
-                className="flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-full bg-[#1a1e24] border border-[#ffd400]/50 hover:border-[#ffd400] transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 h-7 sm:h-8 pl-2.5 pr-1 rounded-full bg-[#1a1e24] border border-[#ffd400]/55 hover:border-[#ffd400] transition-colors cursor-pointer"
               >
-                <span className="font-mono-num text-xs sm:text-sm font-extrabold text-[#ffe600]">
+                <span className="font-mono-num text-[11px] sm:text-xs font-extrabold text-[#ffe600] whitespace-nowrap">
                   ৳{formatBDT(totalBalance)}
                 </span>
-                <span className="w-6 h-6 rounded-full bg-[#ffd400] text-[#141100] flex items-center justify-center">
-                  <Plus className="w-4 h-4 stroke-[3]" />
+                <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#ffd400] text-[#141100] flex items-center justify-center shrink-0">
+                  <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
                 </span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('member')}
                 aria-label="মেম্বার প্রোফাইল"
-                className="w-9 h-9 rounded-full bg-gradient-to-br from-[#fff066] to-[#b87e00] text-[#141100] font-extrabold text-sm flex items-center justify-center cursor-pointer shrink-0"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-[#fff066] to-[#b87e00] text-[#141100] font-extrabold text-xs sm:text-sm flex items-center justify-center cursor-pointer shrink-0 shadow"
               >
                 {user.displayName.slice(0, 1).toUpperCase()}
               </button>
@@ -384,10 +383,10 @@ export default function App() {
                               type="button"
                               onClick={(e) => toggleFavorite(e, game.id)}
                               aria-label={`${game.title} পছন্দের তালিকায় যোগ করুন`}
-                              className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center hover:bg-black/70 transition-colors cursor-pointer"
+                              className="absolute top-1 right-1 z-20 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center hover:bg-black/75 transition-colors cursor-pointer"
                             >
                               <Heart
-                                className={`w-4 h-4 transition-colors ${
+                                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${
                                   isFav
                                     ? 'text-[#ffe600] fill-[#ffe600]'
                                     : 'text-[#ffe600]'
@@ -464,10 +463,10 @@ export default function App() {
       {/* Floating Bottom Navigation Bar (matches screenshot with glowing gold center Promotion orb) */}
       <nav
         aria-label="প্রধান নেভিগেশন"
-        className="fixed bottom-0 inset-x-0 z-40 pointer-events-none"
+        className="fixed bottom-0 inset-x-0 z-40 pointer-events-none safe-area-bottom"
       >
         <div className="max-w-lg lg:max-w-2xl mx-auto px-0 sm:px-4 pointer-events-auto">
-          <div className="relative bottom-nav-glass rounded-t-[26px] sm:rounded-t-3xl h-[68px] grid grid-cols-5 items-center px-1 shadow-[0_-6px_30px_rgba(0,0,0,0.6)]">
+          <div className="relative bottom-nav-glass rounded-t-[24px] sm:rounded-t-3xl h-[62px] sm:h-[66px] grid grid-cols-5 items-center px-1 shadow-[0_-6px_30px_rgba(0,0,0,0.6)]">
             {/* Home */}
             <button
               type="button"

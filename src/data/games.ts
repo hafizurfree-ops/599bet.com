@@ -24,34 +24,35 @@ export const PAYMENT_CHANNELS: Record<
     id: 'bkash',
     nameBn: 'বিকাশ',
     nameEn: 'bKash',
-    agentNumber: '01712-345678',
-    accountType: 'পার্সোনাল (Send Money)',
+    agentNumber: '01700-000000',
+    accountType: 'ডেমো নম্বর (ভার্চুয়াল)',
     minDeposit: 200,
     maxDeposit: 25000,
     minWithdraw: 200,
     maxWithdraw: 25000,
     color: '#E2136E',
     bgSoft: 'rgba(226, 19, 110, 0.14)',
-    instructionBn: 'উপরের বিকাশ নম্বরে Send Money করুন এবং ট্রানজেকশন আইডি (TrxID) নিচে বসান। এটি একটি ডেমো সিস্টেম — কোনো আসল টাকা কাটা হবে না।',
+    instructionBn: 'এটি শুধুমাত্র ডেমো/ভার্চুয়াল ডিপোজিট সিমুলেশন — কোনো আসল টাকা পাঠাবেন না। শুধু পরিমাণ লিখে নিশ্চিত করলেই ভার্চুয়াল ব্যালেন্স যোগ হবে।',
   },
   nagad: {
     id: 'nagad',
     nameBn: 'নগদ',
     nameEn: 'Nagad',
-    agentNumber: '01819-876543',
-    accountType: 'পার্সোনাল (Send Money)',
+    agentNumber: '01800-000000',
+    accountType: 'ডেমো নম্বর (ভার্চুয়াল)',
     minDeposit: 200,
     maxDeposit: 25000,
     minWithdraw: 200,
     maxWithdraw: 25000,
     color: '#F6821F',
     bgSoft: 'rgba(246, 130, 31, 0.14)',
-    instructionBn: 'উপরের নগদ নম্বরে Send Money করুন এবং ট্রানজেকশন আইডি (TrxID) নিচে বসান। এটি একটি ডেমো সিস্টেম — কোনো আসল টাকা কাটা হবে না।',
+    instructionBn: 'এটি শুধুমাত্র ডেমো/ভার্চুয়াল ডিপোজিট সিমুলেশন — কোনো আসল টাকা পাঠাবেন না। শুধু পরিমাণ লিখে নিশ্চিত করলেই ভার্চুয়াল ব্যালেন্স যোগ হবে।',
   },
 };
 
 export const DEPOSIT_PRESETS = [200, 500, 1000, 2000, 5000, 10000, 25000];
 
+export const SIGNUP_BONUS_AMOUNT = 199;
 export const FIRST_DEPOSIT_MAX_BONUS = 10000;
 export const TURNOVER_MULTIPLIER = 3; // Light demo turnover requirement so users can enjoy withdrawing
 
@@ -263,11 +264,11 @@ export const GAMES: GameItem[] = [
 ];
 
 export const MARQUEE_ITEMS = [
-  '৳300 টাকা আয় করুন বন্ধুদের আমন্ত্রণ জানিয়ে',
-  'প্রথম জমার উপরে ১০০% বোনাস (সর্বোচ্চ ৳১০,০০০)',
-  'নগদ ও বিকাশে তাৎক্ষণিক ডিপোজিট ও উত্তোলন',
-  'প্রতিটি জমায়েতে ০.৫% ও প্রতিটি বাজিতে ১% রিবেট কমিশন',
-  '২৪/৭ লাইভ সাপোর্ট ও দৈনিক লগইন রিওয়ার্ড',
+  'সাইন আপ করলেই ফ্রি ৳১৯৯ ভার্চুয়াল ডেমো বোনাস!',
+  '৳300 ভার্চুয়াল কমিশন বন্ধুদের আমন্ত্রণ জানিয়ে',
+  'প্রথম ডেমো জমার উপরে ১০০% বোনাস (সর্বোচ্চ ৳১০,০০০)',
+  'সম্পূর্ণ ডেমো/ভার্চুয়াল বিনোদন অ্যাপ — কোনো আসল টাকা লেনদেন হয় না',
+  '২৪/৭ সাপোর্ট ও দৈনিক লগইন রিওয়ার্ড',
 ];
 
 export const FAQS = [

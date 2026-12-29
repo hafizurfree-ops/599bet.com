@@ -1,0 +1,17 @@
+{
+  "name": "599bet.com",
+  "short_name": "599bet",
+  "description": "৫৯৯বেট ক্যাসিনো অ্যাপ — ১০০% প্রথম জমা বোনাস, বিকাশ ও নগদ পেমেন্ট।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d0e",
+  "theme_color": "#0d1012",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

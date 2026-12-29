@@ -49,6 +49,83 @@ jobs:
             echo "sdk.dir=$SDK_ROOT" > android/local.properties
           fi
 
+      - name: Generate 599bet Crowned Lion App Icons
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin imagemagick
+          rsvg-convert -w 1024 -h 1024 public/app-icon.svg -o /tmp/icon-1024.png
+
+          RES="android/app/src/main/res"
+          for entry in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+            IFS=':' read -r density icon_sz fg_sz <<< "$entry"
+            DIR="$RES/mipmap-$density"
+            mkdir -p "$DIR"
+            # Legacy square icon
+            convert /tmp/icon-1024.png -resize "${icon_sz}x${icon_sz}" "$DIR/ic_launcher.png"
+            # Round icon (clipped circle)
+            convert /tmp/icon-1024.png -resize "${icon_sz}x${icon_sz}" \
+              \( +clone -alpha extract -draw "circle $((icon_sz/2)),$((icon_sz/2)) $((icon_sz/2)),0" \) \
+              -alpha off -compose CopyOpacity -composite "$DIR/ic_launcher_round.png"
+            # Adaptive foreground icon (padded inside safe zone so lion never crops)
+            inner=$((fg_sz * 66 / 100))
+            convert /tmp/icon-1024.png -resize "${inner}x${inner}" \
+              -background none -gravity center -extent "${fg_sz}x${fg_sz}" "$DIR/ic_launcher_foreground.png"
+          done
+
+          # Set adaptive icon background to obsidian dark matching header
+          cat > "$RES/values/ic_launcher_background.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#0d1012</color>
+          </resources>
+          EOF
+
+      - name: Fix Android Status Bar & Navigation Bar Overlap
+        run: |
+          STYLES="android/app/src/main/res/values/styles.xml"
+          mkdir -p android/app/src/main/res/values-v35
+          cat > "$STYLES" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+                  <item name="colorPrimary">#0d1012</item>
+                  <item name="colorPrimaryDark">#0d1012</item>
+                  <item name="colorAccent">#ffd400</item>
+              </style>
+
+              <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+                  <item name="windowActionBar">false</item>
+                  <item name="windowNoTitle">true</item>
+                  <item name="android:windowBackground">#0b0d0e</item>
+                  <item name="android:statusBarColor">#0d1012</item>
+                  <item name="android:navigationBarColor">#0d1012</item>
+                  <item name="android:windowLightStatusBar">false</item>
+                  <item name="android:fitsSystemWindows">true</item>
+              </style>
+
+              <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+                  <item name="android:windowBackground">#0d1012</item>
+                  <item name="windowSplashScreenBackground">#0d1012</item>
+              </style>
+          </resources>
+          EOF
+
+          cat > android/app/src/main/res/values-v35/styles.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+                  <item name="windowActionBar">false</item>
+                  <item name="windowNoTitle">true</item>
+                  <item name="android:windowBackground">#0b0d0e</item>
+                  <item name="android:statusBarColor">#0d1012</item>
+                  <item name="android:navigationBarColor">#0d1012</item>
+                  <item name="android:windowLightStatusBar">false</item>
+                  <item name="android:windowLightNavigationBar">false</item>
+                  <item name="android:fitsSystemWindows">true</item>
+                  <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+              </style>
+          </resources>
+          EOF
+
       - name: Build Debug APK
         working-directory: android
         run: |
