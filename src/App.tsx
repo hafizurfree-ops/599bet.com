@@ -10,6 +10,7 @@ import {
   Landmark,
   Plus,
   Search,
+  SlidersHorizontal,
   User,
   Volume2,
   XCircle,
@@ -24,7 +25,12 @@ import {
   UserAccount,
   WalletModalState,
 } from './types';
-import { CATEGORIES, GAMES, MARQUEE_ITEMS } from './data/games';
+import {
+  CATEGORIES,
+  GAMES,
+  getSlotGamesByProviders,
+  MARQUEE_ITEMS,
+} from './data/games';
 import {
   formatBDT,
   getActiveUser,
@@ -49,12 +55,15 @@ import { PromoView } from './components/PromoView';
 import { AgentView } from './components/AgentView';
 import { MemberView } from './components/MemberView';
 import { SupportModal } from './components/SupportModal';
+import { ProviderFilterModal } from './components/ProviderFilterModal';
 
 export default function App() {
   const [user, setUser] = useState<UserAccount | null>(() => getActiveUser());
   const [guestFavs, setGuestFavs] = useState<string[]>(() => getGuestFavorites());
   const [activeTab, setActiveTab] = useState<BottomTab>('home');
   const [activeCategory, setActiveCategory] = useState<CategoryId>('hot');
+  const [selectedProviders, setSelectedProviders] = useState<string[]>(['ALL']);
+  const [providerModalOpen, setProviderModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [authModal, setAuthModal] = useState<AuthModalState>({ open: false, mode: 'login' });
   const [walletModal, setWalletModal] = useState<WalletModalState>({
@@ -158,23 +167,28 @@ export default function App() {
   );
 
   const filteredGames = useMemo(() => {
-    let list = GAMES;
-    if (activeCategory === 'hot') {
-      list = GAMES.filter((g) => g.isHot);
-    } else if (activeCategory === 'favorites') {
-      list = GAMES.filter((g) => favorites.includes(g.id));
-    } else {
-      list = GAMES.filter((g) => g.category === activeCategory);
-    }
     const q = searchQuery.trim().toLowerCase();
     if (q) {
-      list = GAMES.filter(
+      const pool =
+        activeCategory === 'slots'
+          ? getSlotGamesByProviders(selectedProviders)
+          : GAMES;
+      return pool.filter(
         (g) =>
           g.title.toLowerCase().includes(q) || g.provider.toLowerCase().includes(q)
       );
     }
-    return list;
-  }, [activeCategory, favorites, searchQuery]);
+    if (activeCategory === 'hot') {
+      return GAMES.filter((g) => g.isHot);
+    }
+    if (activeCategory === 'slots') {
+      return getSlotGamesByProviders(selectedProviders);
+    }
+    if (activeCategory === 'favorites') {
+      return GAMES.filter((g) => favorites.includes(g.id));
+    }
+    return GAMES.filter((g) => g.category === activeCategory);
+  }, [activeCategory, favorites, searchQuery, selectedProviders]);
 
   const currentCatMeta = CATEGORIES.find((c) => c.id === activeCategory) || CATEGORIES[0];
   const totalBalance = user ? user.mainBalance + user.bonusBalance : 0;
@@ -314,6 +328,9 @@ export default function App() {
                       onClick={() => {
                         setActiveCategory(cat.id);
                         setSearchQuery('');
+                        if (cat.id === 'slots') {
+                          setProviderModalOpen(true);
+                        }
                       }}
                       className={`flex flex-col lg:flex-row items-center lg:justify-start justify-center gap-1 lg:gap-2.5 rounded-xl py-2 lg:px-3 transition-all cursor-pointer ${
                         isActive
@@ -338,6 +355,22 @@ export default function App() {
                     <h2 className="font-display italic font-extrabold text-lg sm:text-xl text-[#ffd400] tracking-tight">
                       {searchQuery.trim() ? 'খোঁজার ফলাফল' : currentCatMeta.labelEn}
                     </h2>
+                    {activeCategory === 'slots' && !searchQuery.trim() && (
+                      <button
+                        type="button"
+                        onClick={() => setProviderModalOpen(true)}
+                        className="ml-1 inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#24262a] hover:bg-[#31343a] border border-[#ffd400]/55 text-[11px] font-bold text-[#ffe600] cursor-pointer whitespace-nowrap"
+                      >
+                        <SlidersHorizontal className="w-3 h-3" />
+                        <span>
+                          {selectedProviders.includes('ALL')
+                            ? 'All'
+                            : selectedProviders.length === 1
+                            ? selectedProviders[0]
+                            : `${selectedProviders.length}টি`}
+                        </span>
+                      </button>
+                    )}
                   </div>
 
                   {/* Subtle Search Bar */}
@@ -592,6 +625,16 @@ export default function App() {
         open={supportOpen}
         onClose={() => setSupportOpen(false)}
         onToast={showToast}
+      />
+
+      <ProviderFilterModal
+        open={providerModalOpen}
+        selectedProviders={selectedProviders}
+        onClose={() => setProviderModalOpen(false)}
+        onConfirm={(next) => {
+          setSelectedProviders(next);
+          setActiveCategory('slots');
+        }}
       />
 
       {/* Toast Stack */}
