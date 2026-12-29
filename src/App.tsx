@@ -56,6 +56,7 @@ import { AgentView } from './components/AgentView';
 import { MemberView } from './components/MemberView';
 import { SupportModal } from './components/SupportModal';
 import { ProviderFilterModal } from './components/ProviderFilterModal';
+import { GameLaunchSheet } from './components/GameLaunchSheet';
 
 export default function App() {
   const [user, setUser] = useState<UserAccount | null>(() => getActiveUser());
@@ -70,7 +71,9 @@ export default function App() {
     open: false,
     tab: 'deposit',
   });
+  const [selectedLaunchGame, setSelectedLaunchGame] = useState<GameItem | null>(null);
   const [playingGame, setPlayingGame] = useState<GameItem | null>(null);
+  const [playTrial, setPlayTrial] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -154,17 +157,29 @@ export default function App() {
     [favorites, user, handleUpdateUser]
   );
 
-  const handleLaunchGame = useCallback(
+  const handleLaunchGame = useCallback((game: GameItem) => {
+    setSelectedLaunchGame(game);
+  }, []);
+
+  const handleConfirmPlay = useCallback(
     (game: GameItem) => {
+      setSelectedLaunchGame(null);
       if (!user) {
-        showToast('info', 'গেম খেলতে অনুগ্রহ করে লগইন অথবা রেজিস্টার করুন।');
+        showToast('info', 'নিজের ব্যালেন্স ও ৳১৯৯ বোনাস নিয়ে খেলতে রেজিস্টার/লগইন করুন, অথবা Free Trial দিন।');
         setAuthModal({ open: true, mode: 'register' });
         return;
       }
+      setPlayTrial(false);
       setPlayingGame(game);
     },
     [user, showToast]
   );
+
+  const handleConfirmFreeTrial = useCallback((game: GameItem) => {
+    setSelectedLaunchGame(null);
+    setPlayTrial(true);
+    setPlayingGame(game);
+  }, []);
 
   const filteredGames = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -613,11 +628,19 @@ export default function App() {
         />
       )}
 
-      {user && playingGame && (
+      <GameLaunchSheet
+        game={selectedLaunchGame}
+        onClose={() => setSelectedLaunchGame(null)}
+        onPlay={handleConfirmPlay}
+        onFreeTrial={handleConfirmFreeTrial}
+      />
+
+      {playingGame && (playTrial || user) && (
         <GamePlayModal
-          key={playingGame.id}
+          key={`${playingGame.id}-${playTrial ? 'trial' : 'play'}`}
           game={playingGame}
           user={user}
+          isTrial={playTrial}
           onClose={() => setPlayingGame(null)}
           onUpdateUser={handleUpdateUser}
           onOpenDeposit={() => openWallet('deposit')}
